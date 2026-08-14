@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - CodSoft Task 3</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Navbar/Header with Tagline -->
+        <header>
+            <div class="brand">
+                <h1><i class="fa-solid fa-wallet"></i>VaultFlow</h1>
+                <p class="tagline">Track Expenses in Real-Time ✨</p>
+            </div>
+            <div class="header-actions">
+                <!-- Currency Selector -->
+                <select id="currencySymbol" class="currency-select">
+                    <option value="$">$ USD</option>
+                    <option value="₹">₹ INR</option>
+                </select>
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Overview Cards -->
+        <div class="summary-grid">
+            <div class="card">
+                <div class="card-icon balance-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="card-info">
+                    <p>Total Balance</p>
+                    <h2 id="totalBalance">$0.00</h2>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon income-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="card-info">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">$0.00</h2>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon expense-icon"><i class="fa-solid fa-arrow-up"></i></div>
+                <div class="card-info">
+                    <p>Total Expenses</p>
+                    <h2 id="totalExpense">$0.00</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Layout Section -->
+        <div class="content-grid">
+            <!-- Left Form Side -->
+            <div class="form-section">
+                <h3 class="section-title" id="formTitle">Add Transaction</h3>
+                <form id="transactionForm">
+                    <input type="hidden" id="editId">
+                    
+                    <div class="form-group">
+                        <label for="title">Title / Description</label>
+                        <input type="text" id="title" class="form-control" placeholder="e.g. Monthly Salary, Groceries" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" step="0.01" class="form-control" placeholder="0.00" min="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" class="form-control" required>
+                            <option value="income">Income (+)</option>
+                            <option value="expense" selected>Expense (-)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="form-control" required>
+                            <!-- Dynamically loaded via Javascript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn" id="saveBtn"><i class="fa-solid fa-plus"></i> Add Transaction</button>
+                    <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel Edit</button>
+                </form>
+            </div>
+
+            <!-- Right History & Filtering Side -->
+            <div class="list-section">
+                <div class="controls">
+                    <h3 class="section-title" style="margin-bottom:0">Transaction History</h3>
+                    <select id="filterCategory" class="filter-select">
+                        <option value="All">All Categories</option>
+                    </select>
+                </div>
+                <div class="transaction-list" id="transactionList">
+                    <!-- Transactions Render Here Dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
